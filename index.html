@@ -741,6 +741,76 @@
   @media (prefers-reduced-motion: reduce) {
     html.ksg-holiday .ksg-snow { display: none; }
   }
+
+  /* Larger festive ornaments; all decorations remain inside the hero and never intercept clicks. */
+  html.ksg-holiday .ksg-garland {
+    height: 22px;
+    background:
+      radial-gradient(ellipse at 12px 10px, #fff5cd 0 2.5px, #eab557 3px 4.8px, rgba(234,181,87,.26) 5px 8px, transparent 9px),
+      radial-gradient(ellipse at 37px 13px, #e1fbf2 0 2px, #449d86 3px 4.8px, rgba(68,157,134,.20) 5px 8px, transparent 9px),
+      radial-gradient(ellipse at 62px 9px, #ffe2dc 0 2px, #d74a4f 3px 4.8px, rgba(215,74,79,.16) 5px 8px, transparent 9px);
+    background-size: 75px 22px;
+    background-repeat: repeat-x;
+  }
+  html.ksg-holiday .ksg-garland::before {
+    height: 6px; background: repeating-linear-gradient(165deg, transparent 0 15px, #426c62 16px 17px, transparent 18px 26px);
+    opacity: .8;
+  }
+  html.ksg-holiday .logo::before {
+    width: 31px; height: 11px; top: -8px; left: 0;
+    background: radial-gradient(ellipse at 32% 28%, #fff 0 26%, transparent 64%), linear-gradient(180deg,#fff 15%,#f0f8ff 55%,#c9e2f5 100%);
+    border-color: #b7d4e9; box-shadow: 0 2px 3px rgba(30,58,95,.16);
+  }
+  html.ksg-holiday .ksg-ornaments {
+    display: flex; position: absolute; top: 0; right: clamp(24px, 8vw, 150px);
+    align-items: flex-start; gap: 20px; z-index: 1; pointer-events: none;
+  }
+  .ksg-ornaments .ksg-bauble {
+    --drop: 22px; --diameter: 44px; --light: #ffb0ac; --core: #c33542; --shade: #701e30;
+    flex: none; position: relative; display: block; margin-top: var(--drop);
+    width: var(--diameter); height: var(--diameter); border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 32% 25%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.36) 8%, transparent 25%),
+      radial-gradient(circle at 32% 30%, var(--light) 0%, var(--core) 44%, var(--shade) 100%);
+    box-shadow: inset -4px -6px 12px rgba(0,0,0,.24), 0 6px 13px rgba(0,0,0,.22);
+  }
+  .ksg-ornaments .ksg-bauble::before {
+    content: ''; position: absolute; left: 50%; top: calc(-1 * var(--drop));
+    width: 1px; height: var(--drop);
+    background: linear-gradient(90deg, #a68549, #ffdb8d); opacity: .85;
+  }
+  .ksg-ornaments .ksg-bauble::after {
+    content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 13px; height: 7px; border-radius: 3px 3px 1px 1px;
+    background: repeating-linear-gradient(90deg, #c59c50 0 2px, #f8db94 2px 4px);
+    box-shadow: 0 1px 2px rgba(0,0,0,.2);
+  }
+  .ksg-bauble.ksg-gold { --light: #fff3ad; --core: #e4b54a; --shade: #9c621d; }
+  .ksg-bauble.ksg-teal { --light: #acece3; --core: #26a4a0; --shade: #155467; }
+  .ksg-bauble.ksg-small { --diameter: 32px; --drop: 11px; }
+  .ksg-bauble.ksg-medium { --diameter: 50px; --drop: 32px; }
+  .ksg-bauble.ksg-large { --diameter: 62px; --drop: 17px; }
+  .ksg-bauble.ksg-low { --diameter: 47px; --drop: 49px; }
+  .ksg-bauble.ksg-high { --diameter: 38px; --drop: 16px; }
+  html.ksg-holiday .ksg-ornaments.ksg-ornaments-left { right: auto; left: clamp(24px, 6vw, 110px); gap: 22px; }
+  @media (max-width: 1000px) {
+    html.ksg-holiday .ksg-ornaments.ksg-ornaments-left { display: none; }
+    html.ksg-holiday .ksg-ornaments { right: 24px; gap: 14px; }
+    .ksg-ornaments .ksg-bauble { --diameter: 36px; --drop: 18px; }
+    .ksg-bauble.ksg-large { --diameter: 42px; --drop: 13px; }
+    .ksg-bauble.ksg-low { --diameter: 35px; --drop: 30px; }
+    .ksg-bauble.ksg-small { --diameter: 25px; --drop: 8px; }
+  }
+  @media (max-width: 600px) {
+    html.ksg-holiday .ksg-garland { height: 17px; }
+    html.ksg-holiday .logo::before { width: 22px; height: 8px; top: -5px; }
+    html.ksg-holiday .ksg-ornaments { right: 15px; gap: 12px; }
+    .ksg-ornaments .ksg-bauble { --diameter: 26px; --drop: 15px; }
+    .ksg-bauble.ksg-large { --diameter: 32px; --drop: 10px; }
+    .ksg-bauble.ksg-low { --diameter: 28px; --drop: 24px; }
+    .ksg-bauble.ksg-small { --diameter: 22px; --drop: 7px; }
+    .ksg-ornaments .ksg-bauble::after { width: 9px; height: 5px; top: -4px; }
+  }
 </style>
 <script>
 (function () {
@@ -788,6 +858,17 @@
 </header>
 
 <section class="hero">
+  <div class="ksg-holiday-only ksg-ornaments ksg-ornaments-left" aria-hidden="true">
+    <i class="ksg-bauble ksg-teal ksg-high"></i>
+    <i class="ksg-bauble ksg-gold ksg-low"></i>
+  </div>
+  <div class="ksg-holiday-only ksg-ornaments" aria-hidden="true">
+    <i class="ksg-bauble ksg-gold ksg-small"></i>
+    <i class="ksg-bauble ksg-medium"></i>
+    <i class="ksg-bauble ksg-gold ksg-large"></i>
+    <i class="ksg-bauble ksg-teal ksg-low"></i>
+    <i class="ksg-bauble ksg-high"></i>
+  </div>
   <div class="ksg-holiday-only ksg-snow" aria-hidden="true">
     <i class="ksg-snowflake" style="--x:7%;--size:5px;--time:14s;--delay:-1s;--drift:12px;--alpha:0.24"></i>
     <i class="ksg-snowflake" style="--x:50%;--size:2px;--time:21s;--delay:-14s;--drift:-23px;--alpha:0.31"></i>
