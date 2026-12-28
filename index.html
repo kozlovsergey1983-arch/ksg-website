@@ -680,11 +680,94 @@
   #leadFormStatus { margin: 0 0 12px; }
   #leadFormStatus:empty { display: none; }
   #submitBtn:disabled { opacity: .58; cursor: not-allowed; box-shadow: none; transform: none; }
+
+  /* Seasonal decorations — active only until 15 January 2027 (Moscow time). */
+  .ksg-holiday-only { display: none; }
+  html.ksg-holiday .ksg-garland {
+    display: block; position: relative; height: 13px; overflow: hidden;
+    pointer-events: none; border-top: 1px solid #d5e0e9;
+    background:
+      radial-gradient(ellipse at 10px 6px, #fff5cd 0 2px, #eab557 2.5px 3.5px, rgba(234,181,87,.16) 4px 6px, transparent 7px),
+      radial-gradient(ellipse at 32px 7px, #d5f3ed 0 2px, #58a69c 2.5px 3.5px, rgba(88,166,156,.14) 4px 6px, transparent 7px),
+      radial-gradient(ellipse at 54px 6px, #ffe2dc 0 2px, #c97763 2.5px 3.5px, rgba(201,119,99,.13) 4px 6px, transparent 7px);
+    background-size: 66px 13px;
+    background-repeat: repeat-x;
+  }
+  html.ksg-holiday .ksg-garland::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 2px;
+    background: #647d8b; opacity: .6;
+  }
+  html.ksg-holiday .logo { position: relative; }
+  html.ksg-holiday .logo::before {
+    content: ''; position: absolute; left: 1px; top: -5px; width: 23px; height: 8px;
+    background: linear-gradient(180deg, #fff 20%, #edf7ff 72%, #d2e6f4 100%);
+    border: 1px solid #d1e4f2; border-radius: 80% 60% 48% 45%;
+    transform: rotate(-7deg); box-shadow: 0 1px 3px rgba(30,58,95,.12);
+    pointer-events: none; z-index: 1;
+  }
+  html.ksg-holiday .ksg-greeting {
+    display: inline-flex; align-items: center; gap: 9px; max-width: 100%;
+    margin: 0 0 20px; padding: 7px 15px 7px 12px;
+    border: 1px solid rgba(255,230,177,.42); border-radius: 8px;
+    color: #fff1d2; background: rgba(15,35,62,.32); font-size: 15px;
+    font-weight: 650; letter-spacing: .15px; line-height: 1.4;
+  }
+  .ksg-greeting .ksg-greeting-star { color: #f7cc82; font-size: 20px; line-height: 1; }
+  .ksg-greeting-after { display: none; }
+  html.ksg-new-year .ksg-greeting-before { display: none; }
+  html.ksg-new-year .ksg-greeting-after { display: inline; }
+  html.ksg-holiday .ksg-snow {
+    display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .ksg-snowflake {
+    position: absolute; left: var(--x); top: -8%; width: var(--size); height: var(--size);
+    border-radius: 50%; background: rgba(255,255,255,.92);
+    box-shadow: 0 0 5px rgba(220,244,255,.35); opacity: var(--alpha);
+    animation: ksg-snowfall var(--time) linear var(--delay) infinite;
+    pointer-events: none;
+  }
+  @keyframes ksg-snowfall {
+    0% { top: -8%; transform: translateX(0); opacity: 0; }
+    12% { opacity: var(--alpha); }
+    85% { opacity: var(--alpha); }
+    100% { top: 108%; transform: translateX(var(--drift)); opacity: 0; }
+  }
+  @media (max-width: 600px) {
+    html.ksg-holiday .ksg-garland { height: 11px; }
+    html.ksg-holiday .logo::before { width: 18px; height: 6px; top: -4px; }
+    html.ksg-holiday .ksg-greeting { font-size: 13px; padding: 6px 10px; margin-bottom: 17px; }
+    .ksg-snowflake:nth-child(2n) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.ksg-holiday .ksg-snow { display: none; }
+  }
 </style>
+<script>
+(function () {
+  'use strict';
+  const start = Date.parse('2026-12-20T00:00:00+03:00');
+  const newYear = Date.parse('2027-01-01T00:00:00+03:00');
+  const end = Date.parse('2027-01-15T00:00:00+03:00');
+  let timer;
+  function refreshHoliday() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const active = now >= start && now < end;
+    document.documentElement.classList.toggle('ksg-holiday', active);
+    document.documentElement.classList.toggle('ksg-new-year', active && now >= newYear);
+    const next = now < start ? start : now < newYear ? newYear : now < end ? end : 0;
+    if (next) timer = setTimeout(refreshHoliday, Math.min(next - now + 50, 2147483647));
+  }
+  refreshHoliday();
+  window.addEventListener('pageshow', refreshHoliday);
+  document.addEventListener('visibilitychange', refreshHoliday);
+})();
+</script>
 </head>
 <body>
 
 <header>
+  <div class="ksg-holiday-only ksg-garland" aria-hidden="true"></div>
   <div class="container">
     <nav class="nav" aria-label="Главная навигация">
       <div class="logo">
@@ -705,7 +788,45 @@
 </header>
 
 <section class="hero">
+  <div class="ksg-holiday-only ksg-snow" aria-hidden="true">
+    <i class="ksg-snowflake" style="--x:7%;--size:5px;--time:14s;--delay:-1s;--drift:12px;--alpha:0.24"></i>
+    <i class="ksg-snowflake" style="--x:50%;--size:2px;--time:21s;--delay:-14s;--drift:-23px;--alpha:0.31"></i>
+    <i class="ksg-snowflake" style="--x:93%;--size:2px;--time:15s;--delay:-12s;--drift:34px;--alpha:0.38"></i>
+    <i class="ksg-snowflake" style="--x:35%;--size:3px;--time:22s;--delay:-18s;--drift:-14px;--alpha:0.45"></i>
+    <i class="ksg-snowflake" style="--x:78%;--size:4px;--time:16s;--delay:-5s;--drift:25px;--alpha:0.52"></i>
+    <i class="ksg-snowflake" style="--x:20%;--size:5px;--time:23s;--delay:-20s;--drift:-36px;--alpha:0.59"></i>
+    <i class="ksg-snowflake" style="--x:63%;--size:3px;--time:17s;--delay:-11s;--drift:16px;--alpha:0.66"></i>
+    <i class="ksg-snowflake" style="--x:5%;--size:2px;--time:24s;--delay:-20s;--drift:-27px;--alpha:0.30"></i>
+    <i class="ksg-snowflake" style="--x:48%;--size:4px;--time:18s;--delay:-15s;--drift:38px;--alpha:0.37"></i>
+    <i class="ksg-snowflake" style="--x:91%;--size:3px;--time:25s;--delay:-18s;--drift:-18px;--alpha:0.44"></i>
+    <i class="ksg-snowflake" style="--x:33%;--size:5px;--time:19s;--delay:-17s;--drift:29px;--alpha:0.51"></i>
+    <i class="ksg-snowflake" style="--x:76%;--size:2px;--time:26s;--delay:-14s;--drift:-40px;--alpha:0.58"></i>
+    <i class="ksg-snowflake" style="--x:18%;--size:4px;--time:20s;--delay:-17s;--drift:20px;--alpha:0.65"></i>
+    <i class="ksg-snowflake" style="--x:61%;--size:2px;--time:14s;--delay:-2s;--drift:-31px;--alpha:0.29"></i>
+    <i class="ksg-snowflake" style="--x:3%;--size:2px;--time:21s;--delay:-15s;--drift:42px;--alpha:0.36"></i>
+    <i class="ksg-snowflake" style="--x:46%;--size:5px;--time:15s;--delay:-1s;--drift:-22px;--alpha:0.43"></i>
+    <i class="ksg-snowflake" style="--x:89%;--size:4px;--time:22s;--delay:-11s;--drift:33px;--alpha:0.50"></i>
+    <i class="ksg-snowflake" style="--x:31%;--size:2px;--time:16s;--delay:-14s;--drift:-13px;--alpha:0.57"></i>
+    <i class="ksg-snowflake" style="--x:74%;--size:3px;--time:23s;--delay:-5s;--drift:24px;--alpha:0.64"></i>
+    <i class="ksg-snowflake" style="--x:16%;--size:2px;--time:17s;--delay:-10s;--drift:-35px;--alpha:0.28"></i>
+    <i class="ksg-snowflake" style="--x:59%;--size:5px;--time:24s;--delay:-21s;--drift:15px;--alpha:0.35"></i>
+    <i class="ksg-snowflake" style="--x:1%;--size:3px;--time:18s;--delay:-4s;--drift:-26px;--alpha:0.42"></i>
+    <i class="ksg-snowflake" style="--x:44%;--size:2px;--time:25s;--delay:-12s;--drift:37px;--alpha:0.49"></i>
+    <i class="ksg-snowflake" style="--x:87%;--size:2px;--time:19s;--delay:-15s;--drift:-17px;--alpha:0.56"></i>
+    <i class="ksg-snowflake" style="--x:29%;--size:4px;--time:26s;--delay:-1s;--drift:28px;--alpha:0.63"></i>
+    <i class="ksg-snowflake" style="--x:72%;--size:5px;--time:20s;--delay:-6s;--drift:-39px;--alpha:0.27"></i>
+    <i class="ksg-snowflake" style="--x:14%;--size:2px;--time:14s;--delay:-3s;--drift:19px;--alpha:0.34"></i>
+    <i class="ksg-snowflake" style="--x:57%;--size:3px;--time:21s;--delay:-16s;--drift:-30px;--alpha:0.41"></i>
+    <i class="ksg-snowflake" style="--x:100%;--size:4px;--time:15s;--delay:-5s;--drift:41px;--alpha:0.48"></i>
+    <i class="ksg-snowflake" style="--x:42%;--size:2px;--time:22s;--delay:-4s;--drift:-21px;--alpha:0.55"></i>
+    <i class="ksg-snowflake" style="--x:85%;--size:5px;--time:16s;--delay:-7s;--drift:32px;--alpha:0.62"></i>
+    <i class="ksg-snowflake" style="--x:27%;--size:2px;--time:23s;--delay:-13s;--drift:-12px;--alpha:0.26"></i>
+    <i class="ksg-snowflake" style="--x:70%;--size:4px;--time:17s;--delay:-9s;--drift:23px;--alpha:0.33"></i>
+    <i class="ksg-snowflake" style="--x:12%;--size:3px;--time:24s;--delay:-22s;--drift:-34px;--alpha:0.40"></i>
+  </div>
   <div class="container">
+
+    <p class="ksg-holiday-only ksg-greeting"><span class="ksg-greeting-star" aria-hidden="true">✦</span><span class="ksg-greeting-before">С наступающим 2027 годом!</span><span class="ksg-greeting-after">С Новым 2027 годом!</span></p>
     <h1>Ключевые Системы Грузоперевозок</h1>
     <p class="subtitle">Надёжные экспедиторские услуги по всей России</p>
     <p class="desc">Организуем доставку ключевых и сборных грузов с полным документальным сопровождением. Бережное отношение к товару и уважение к клиенту — наш главный приоритет.</p>
