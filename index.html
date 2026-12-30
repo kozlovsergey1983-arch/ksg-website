@@ -699,10 +699,11 @@
   }
   html.ksg-holiday .logo { position: relative; }
   html.ksg-holiday .logo::before {
-    content: ''; position: absolute; left: 1px; top: -5px; width: 23px; height: 8px;
-    background: linear-gradient(180deg, #fff 20%, #edf7ff 72%, #d2e6f4 100%);
-    border: 1px solid #d1e4f2; border-radius: 80% 60% 48% 45%;
-    transform: rotate(-7deg); box-shadow: 0 1px 3px rgba(30,58,95,.12);
+    content: ''; position: absolute; left: 0; top: -8px; width: 23px; height: 12px;
+    background: radial-gradient(circle at 82% 25%, #fff 0 2px, transparent 3px),
+                linear-gradient(135deg,#dc5365,#952639);
+    border-bottom: 4px solid #fff; border-radius: 86% 85% 22% 18%;
+    transform: rotate(-16deg); box-shadow: 0 1px 3px rgba(30,58,95,.18);
     pointer-events: none; z-index: 1;
   }
   html.ksg-holiday .ksg-greeting {
@@ -755,11 +756,6 @@
   html.ksg-holiday .ksg-garland::before {
     height: 6px; background: repeating-linear-gradient(165deg, transparent 0 15px, #426c62 16px 17px, transparent 18px 26px);
     opacity: .8;
-  }
-  html.ksg-holiday .logo::before {
-    width: 31px; height: 11px; top: -8px; left: 0;
-    background: radial-gradient(ellipse at 32% 28%, #fff 0 26%, transparent 64%), linear-gradient(180deg,#fff 15%,#f0f8ff 55%,#c9e2f5 100%);
-    border-color: #b7d4e9; box-shadow: 0 2px 3px rgba(30,58,95,.16);
   }
   html.ksg-holiday .ksg-ornaments {
     display: flex; position: absolute; top: 0; right: clamp(24px, 8vw, 150px);
@@ -826,10 +822,11 @@
     document.documentElement.classList.toggle('ksg-holiday', active);
     document.documentElement.classList.toggle('ksg-new-year', active && now >= newYear);
     const next = now < start ? start : now < newYear ? newYear : now < end ? end : 0;
-    if (next) timer = setTimeout(refreshHoliday, Math.min(next - now + 50, 2147483647));
+    if (next) timer = setTimeout(refreshHoliday, Math.min(next - now, 2147483647));
   }
   refreshHoliday();
   window.addEventListener('pageshow', refreshHoliday);
+  window.addEventListener('focus', refreshHoliday);
   document.addEventListener('visibilitychange', refreshHoliday);
 })();
 </script>
